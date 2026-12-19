@@ -1,8 +1,5 @@
 import { readdir, readFile, writeFile } from "node:fs/promises"
 import { join } from "node:path"
-import { fileURLToPath } from "node:url"
-
-const contentRoot = fileURLToPath(new URL("../content/", import.meta.url))
 
 async function* markdownFiles(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -47,14 +44,15 @@ function markLegacyLiftedTabs(source) {
   return result.join("\n")
 }
 
-let changed = 0
-for await (const file of markdownFiles(contentRoot)) {
-  const source = await readFile(file, "utf8")
-  const prepared = markLegacyLiftedTabs(source)
-  if (prepared !== source) {
-    await writeFile(file, prepared, "utf8")
-    changed += 1
+export async function prepareContent(contentRoot) {
+  let changed = 0
+  for await (const file of markdownFiles(contentRoot)) {
+    const source = await readFile(file, "utf8")
+    const prepared = markLegacyLiftedTabs(source)
+    if (prepared !== source) {
+      await writeFile(file, prepared, "utf8")
+      changed += 1
+    }
   }
+  console.log(`Prepared Quartz content: ${changed} Markdown file(s) updated`)
 }
-
-console.log(`Prepared Quartz content: ${changed} Markdown file(s) updated`)

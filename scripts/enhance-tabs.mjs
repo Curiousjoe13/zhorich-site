@@ -287,6 +287,7 @@ const script = String.raw`<script>
   }
 
   function initializeExplorer() {
+    if (typeof window.addCleanup !== 'function') return
     const list = document.querySelector('.explorer-ul')
     if (!list || list.querySelector('.folder-container, a.nav-file-title')) return
 
@@ -312,7 +313,13 @@ let changed = 0
 for await (const file of htmlFiles(publicRoot)) {
   const source = await readFile(file, "utf8")
   if (source.includes("setupMixaTabs")) continue
-  const prepared = source.replace("</body>", `${script}</body>`)
+  const prefix = source.match(/<body\b[^>]*\bdata-basepath="([^"]*)"/)?.[1] ?? ""
+  const prepared = source
+    .replace(
+      'href="/static/fonts/quartz-fonts.css"',
+      'href="' + prefix + '/static/fonts/quartz-fonts.css"',
+    )
+    .replace("</body>", `${script}</body>`)
   await writeFile(file, prepared, "utf8")
   changed += 1
 }

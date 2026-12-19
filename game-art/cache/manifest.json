@@ -1,0 +1,176 @@
+{
+  "cairn": {
+    "signature": "fe44a8cccd89edae70b54c5e",
+    "appId": 1588550,
+    "storeName": "Cairn",
+    "language": "english",
+    "thumbnail": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1588550/header.jpg?t=1796726745",
+      "file": "80bc4137008d7902185eefa7.webp"
+    },
+    "background": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1588550/library_hero.jpg?t=1796726745",
+      "file": "9fdad4bc3696bd4564ceb41b.webp"
+    },
+    "checked": "2026-12-19T20:10:23.991Z",
+    "status": "ready"
+  },
+  "jedi academy": {
+    "signature": "86d290be131ee82de899f010",
+    "appId": 6020,
+    "storeName": "STAR WARS™ Jedi Knight - Jedi Academy™",
+    "thumbnail": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/6020/header.jpg?t=1741814908",
+      "file": "d569360e6535af5c01c38743.webp"
+    },
+    "checked": "2026-12-19T20:11:59.185Z",
+    "status": "ready",
+    "background": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/6020/ss_b025e54e7be0c0374a70cc7cda53d94e3eaf245c.jpg?t=1741814908",
+      "file": "6be627cf8d28f58cd99cc1f5.webp"
+    }
+  },
+  "majesty 2: the fantasy kingdom sim": {
+    "signature": "1ded6c5d3c99fffed56cac2c",
+    "appId": 25980,
+    "storeName": "Majesty 2",
+    "thumbnail": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/25980/header.jpg?t=1669909907",
+      "file": "1db159fc9e304dfebee501b8.webp"
+    },
+    "checked": "2026-12-19T20:11:44.462Z",
+    "status": "ready",
+    "background": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/25980/ss_ce55a06230779d50fa943342eaf3c2efe0b5ba9d.jpg?t=1669909907",
+      "file": "bc4db6328c4cf1f2f89b403b.webp"
+    }
+  },
+  "hollow knight": {
+    "signature": "fe44a8cccd89edae70b54c5e",
+    "appId": 367520,
+    "storeName": "Hollow Knight",
+    "language": "english",
+    "thumbnail": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/3c3489495136b26b34f8a9543c7f5645b99d388c/header.jpg?t=1776125684",
+      "file": "704d66c89dbab572ab8cd8b7.webp"
+    },
+    "background": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/0daf3933d392d7bb7c5a890917e20c917fcc458e/library_hero.jpg?t=1776125684",
+      "file": "9c30ac710731c96b0fa2b771.webp"
+    },
+    "checked": "2026-12-19T20:10:26.709Z",
+    "status": "ready"
+  },
+  "everhood": {
+    "signature": "fe44a8cccd89edae70b54c5e",
+    "appId": 1229380,
+    "storeName": "Everhood",
+    "language": "english",
+    "thumbnail": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1229380/header.jpg?t=1790790167",
+      "file": "c5ac6d3e62046d768c76869b.webp"
+    },
+    "background": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1229380/library_hero.jpg?t=1790790167",
+      "file": "f6d5204d0a0e9183245e3fce.webp"
+    },
+    "checked": "2026-12-19T20:10:28.128Z",
+    "status": "ready"
+  },
+  "властелин колец: битва за средиземье": {
+    "signature": "fe44a8cccd89edae70b54c5e",
+    "thumbnail": {
+      "source": "manual",
+      "file": "bfme-battle.webp",
+      "hash": "e1acf2926e6b3b5685568445"
+    },
+    "background": {
+      "source": "manual",
+      "file": "bfme-landscape.webp",
+      "hash": "93f5c47ceb9e1afa2c5a0f19"
+    },
+    "checked": "2026-12-19T20:10:28.142Z",
+    "status": "ready"
+  },
+  "disciples": {
+    "signature": "b8dd3b569d4f33dc61bb469b",
+    "appId": 281450,
+    "storeName": "Disciples Sacred Lands Gold",
+    "thumbnail": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/281450/header.jpg?t=1759955923",
+      "file": "3b8ffa67a93f71200986aa8d.webp"
+    },
+    "background": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/281450/library_hero.jpg?t=1759955923",
+      "file": "2e280f45b550b59cc63f1d51.webp"
+    },
+    "checked": "2026-12-19T20:10:29.184Z",
+    "status": "ready"
+  },
+  "don't starve together": {
+    "signature": "fe44a8cccd89edae70b54c5e",
+    "appId": 322330,
+    "storeName": "Don't Starve Together",
+    "language": "english",
+    "thumbnail": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/322330/8f41bb4a25f7f77460894b82356e61e66541cf5b/header_alt_assets_48.jpg?t=1797535746",
+      "file": "a727d3cbb1e41a4c756918ab.webp"
+    },
+    "background": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/322330/516815fcb3a671bd0b12f9fd9fd0de1f699cdfac/library_hero.jpg?t=1797535746",
+      "file": "1afd5bc4c6890423743e80b5.webp"
+    },
+    "checked": "2026-12-19T20:10:30.568Z",
+    "status": "ready"
+  },
+  "doom 3": {
+    "signature": "fe44a8cccd89edae70b54c5e",
+    "appId": 208200,
+    "storeName": "DOOM 3",
+    "language": "english",
+    "thumbnail": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/208200/header.jpg?t=1664292843",
+      "file": "b8a1e85f9315f827aab6831a.webp"
+    },
+    "background": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/208200/library_hero.jpg?t=1664292843",
+      "file": "790b00aa196566e084c68723.webp"
+    },
+    "checked": "2026-12-19T20:10:31.975Z",
+    "status": "ready"
+  },
+  "star wars: squadrons": {
+    "signature": "fe44a8cccd89edae70b54c5e",
+    "appId": 1222730,
+    "storeName": "STAR WARS™: Squadrons",
+    "language": "english",
+    "thumbnail": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222730/header.jpg?t=1781890166",
+      "file": "60d8fbc2126b760684b4cce3.webp"
+    },
+    "background": {
+      "source": "Steam",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222730/library_hero.jpg?t=1781890166",
+      "file": "08d34e3ce0b1b7079210e9e8.webp"
+    },
+    "checked": "2026-12-19T20:10:33.387Z",
+    "status": "ready"
+  }
+}

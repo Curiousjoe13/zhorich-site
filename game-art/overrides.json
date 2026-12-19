@@ -1,0 +1,9 @@
+{
+  "Jedi Academy": { "appId": 6020 },
+  "Majesty 2: The Fantasy Kingdom Sim": { "appId": 25980 },
+  "Властелин колец: Битва за Средиземье": {
+    "thumbnail": "bfme-battle.webp",
+    "background": "bfme-landscape.webp"
+  },
+  "Disciples": { "appId": 281450 }
+}

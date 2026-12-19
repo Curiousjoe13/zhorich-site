@@ -37,14 +37,17 @@ jobs:
       - name: Install Quartz plugins
         run: npx quartz plugin install
 
-      - name: Prepare Obsidian content
-        run: node scripts/prepare-content.mjs
+      - name: Restore generated points artwork
+        uses: actions/cache@v4
+        with:
+          path: game-art/cache
+          key: points-v1-${{ hashFiles('game-art/**') }}-${{ github.sha }}
+          restore-keys: points-v1-${{ hashFiles('game-art/**') }}-
 
-      - name: Build Quartz
-        run: npx quartz build
-
-      - name: Enhance Mixa-style tabs
-        run: node scripts/enhance-tabs.mjs
+      - name: Build Quartz with tabs and game artwork
+        run: npm run site:build
+        env:
+          STEAMGRIDDB_KEY: ${{ secrets.STEAMGRIDDB_KEY }}
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

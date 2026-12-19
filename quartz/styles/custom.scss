@@ -385,3 +385,200 @@ body[data-slug$="/index"] .page-listing li.section-li > .section {
     padding: 0 0.85rem;
   }
 }
+
+// Points table. Keep native table columns and position the backdrop against
+// the row, not an extra cell. Only the artwork is blurred.
+.table-container:has(> table.points-table) {
+  margin: 0;
+  padding: 0;
+  container-type: inline-size;
+}
+
+.table-container > table.points-table {
+  --pad: 13px;
+  --gap: 18px;
+  --thumb: 152px;
+  --radius: 14px;
+  --score: #ff8985;
+  --shade: 86%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border-collapse: separate;
+  border-spacing: 0 9px;
+
+  th,
+  td {
+    min-width: 0;
+    vertical-align: middle;
+    line-height: 1.35;
+    padding: var(--pad);
+  }
+
+  th {
+    font: 650 0.95rem/1.3 var(--headerFont);
+    letter-spacing: 0.025em;
+    padding-block: 0 2px;
+    color: var(--darkgray);
+    border: 0;
+  }
+
+  th:first-child {
+    text-align: left;
+    padding-left: calc(var(--pad) + var(--thumb) + var(--gap));
+  }
+  th:last-child,
+  td:last-child {
+    width: 1%;
+    padding-left: 0;
+    padding-right: calc(var(--pad) + 7px);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    position: relative;
+    isolation: isolate;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: #faf9f9;
+  }
+
+  td:first-child {
+    position: static;
+  }
+  .points-art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: var(--radius);
+    pointer-events: none;
+    background: #1b1d25;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        96deg,
+        #11131b65,
+        #11131bc9 25%,
+        #11131bae 51%,
+        #11131b75 69%,
+        #101119ed var(--shade)
+      );
+      box-shadow: inset 0 0 0 1px #ffffff16;
+      border-radius: inherit;
+    }
+  }
+  .points-hero,
+  .points-thumb {
+    display: block;
+    margin: 0;
+    object-fit: cover;
+    border: 0;
+    max-width: none;
+    content-visibility: visible;
+  }
+  .points-hero {
+    position: absolute;
+    inset: -7px;
+    width: calc(100% + 14px);
+    height: calc(100% + 14px);
+    filter: blur(2.4px);
+    opacity: 0.91;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 160ms ease;
+    }
+  }
+  tbody tr:hover .points-hero {
+    opacity: 1;
+  }
+  .points-game {
+    display: grid;
+    align-items: center;
+    grid-template-columns: var(--thumb) minmax(0, 1fr);
+    gap: var(--gap);
+  }
+  .points-thumb {
+    width: var(--thumb);
+    aspect-ratio: 460 / 215;
+    border-radius: 7px;
+    background: #32353f;
+    box-shadow: 0 1px 5px #08091355;
+  }
+  .points-title {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    overflow-wrap: anywhere;
+    text-shadow: 0 1px 4px #000a;
+  }
+  data {
+    color: var(--score);
+    font: 700 23px/1.15 var(--bodyFont);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 4px #0009;
+  }
+  .points-huge {
+    font-size: 18px;
+  }
+}
+
+@container (max-width: 610px) {
+  .table-container > table.points-table {
+    --pad: 10px;
+    --gap: 12px;
+    --thumb: clamp(80px, 24cqi, 124px);
+    --shade: 82%;
+    border-spacing: 0 7px;
+    .points-title {
+      font-size: 15px;
+    }
+    data {
+      font-size: 20px;
+    }
+    .points-long {
+      font-size: 16px;
+    }
+    .points-huge {
+      font-size: 13px;
+    }
+  }
+}
+@container (max-width: 400px) {
+  .table-container > table.points-table {
+    --pad: 8px;
+    --gap: 8px;
+    --radius: 10px;
+    --thumb: clamp(70px, 23cqi, 86px);
+    --shade: 75%;
+    .points-art::after {
+      background: linear-gradient(95deg, #11131b4d, #11131bc9 27%, #11131ba6 60%, #101119ed 79%);
+    }
+    th {
+      font-size: 14px;
+    }
+    th:last-child,
+    td:last-child {
+      padding-right: 9px;
+    }
+    .points-thumb {
+      border-radius: 5px;
+    }
+    .points-title {
+      font-size: 14px;
+    }
+    data {
+      font-size: 18px;
+    }
+    .points-long {
+      font-size: 14px;
+    }
+    .points-huge {
+      font-size: 11px;
+    }
+  }
+}
