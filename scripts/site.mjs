@@ -1,11 +1,12 @@
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile, lstat } from "node:fs/promises"
-import { join, relative } from "node:path"
+import { basename, dirname, join, relative } from "node:path"
 import { fileURLToPath } from "node:url"
 import { execFileSync } from "node:child_process"
 import { createServer } from "node:http"
 import serve from "serve-handler"
 import { prepareContent } from "./prepare-content.mjs"
-import { enhancePoints, note, slug, readPoints } from "./enhance-points-banners.mjs"
+import { note, slug, readPoints } from "./enhance-points-banners.mjs"
+import { enhancePointPages, userNote, userSlug } from "./user-points.mjs"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
 process.chdir(root)
@@ -13,8 +14,20 @@ const flag = (name) => process.argv.includes("--" + name)
 const preview = flag("preview")
 const local = (preview || flag("local")) && !flag("pages")
 const offline = flag("offline")
+const connect = local && flag("connect-twitch")
 const key = process.env.STEAMGRIDDB_KEY
 delete process.env.STEAMGRIDDB_KEY
+function take(name) {
+  const value = process.env[name]
+  delete process.env[name]
+  return value
+}
+const credentials = {
+  accounts: take("POINTS_TWITCH_ACCOUNTS"),
+  clientId: take("TWITCH_CLIENT_ID"),
+  appToken: take("TWITCH_APP_TOKEN"),
+  clientSecret: take("TWITCH_CLIENT_SECRET"),
+}
 
 async function build() {
   await mkdir(".quartz-cache", { recursive: true })
@@ -39,14 +52,17 @@ async function build() {
         if (e.code !== "ENOENT") throw e
       })
       if (source?.trim()) {
-        const md = await readFile(source.trim(), "utf8").catch((e) => {
-          console.warn("Points: source unavailable, using repository snapshot (" + e.code + ")")
-        })
-        if (md !== undefined) {
-          const front = md.match(/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1]
-          if (!front || !/^publish:\s*true\s*$/m.test(front)) throw Error("Note is not published")
-          await writeFile(join(stage, note), md)
-          console.log("Points: using local Obsidian source (read only)")
+        for (const page of [note, userNote]) {
+          const path = page === note ? source.trim() : join(dirname(source.trim()), basename(page))
+          const md = await readFile(path, "utf8").catch((e) => {
+            console.warn("Points: source unavailable, using repository snapshot (" + e.code + ")")
+          })
+          if (md !== undefined) {
+            const front = md.match(/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1]
+            if (!front || !/^publish:\s*true\s*$/m.test(front)) throw Error("Note is not published")
+            await writeFile(join(stage, page), md)
+            console.log("Points: using local Obsidian source (read only)", page)
+          }
         }
       }
     }
@@ -66,7 +82,23 @@ async function build() {
     await writeFile(fonts, css.replace(/https:\/\/[^)]+\/static\/fonts\//g, "./"))
     run("scripts/enhance-tabs.mjs")
     if (key) process.env.STEAMGRIDDB_KEY = key
-    await enhancePoints({ offline, refresh: flag("refresh") })
+    let check
+    await enhancePointPages({
+      offline,
+      refresh: flag("refresh"),
+      verifyProfiles: connect
+        ? (result) => {
+            check = result
+          }
+        : undefined,
+      credentials,
+      order: process.env.POINTS_USER_ORDER,
+    })
+    // Only the interactive setup needs a live reply before storing new credentials.
+    if (connect) {
+      if (!check?.accountIds) process.exitCode = 12
+      else if (check.reason) process.exitCode = /^HTTP (400|401|403)$/.test(check.reason) ? 10 : 11
+    }
   } finally {
     await rm(stage, { recursive: true, force: true })
   }
@@ -94,7 +126,8 @@ if (preview || flag("serve-only")) {
       res.end()
     }
   })
-  server.listen(port, "127.0.0.1", () =>
-    console.log("http://127.0.0.1:" + port + prefix + "/" + slug),
-  )
+  server.listen(port, "127.0.0.1", () => {
+    for (const page of [slug, userSlug])
+      console.log("http://127.0.0.1:" + port + prefix + "/" + page)
+  })
 }

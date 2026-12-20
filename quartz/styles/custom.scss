@@ -582,3 +582,246 @@ body[data-slug$="/index"] .page-listing li.section-li > .section {
     }
   }
 }
+
+// Contributor disclosures on page 5.1, sharing the existing game rows.
+.contributors {
+  --panel: #fffaf7;
+  --edge: #dcd2cc;
+  --ink: #241f22;
+  --muted: #675c60;
+  --amount: #ad2833;
+  --brand: #7040ba;
+  --inset: 17px;
+  --avatar: 52px;
+  --space: 15px;
+  container-type: inline-size;
+  display: grid;
+  gap: 10px;
+  margin: 1.35rem 0 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  [saved-theme="dark"] & {
+    --panel: #202329;
+    --edge: #34383f;
+    --ink: #faf7f6;
+    --muted: #b7b9c2;
+    --amount: #ff8985;
+    --brand: #c39aff;
+  }
+  details {
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 15px;
+  }
+  details[open],
+  details:hover {
+    border-color: color-mix(in srgb, var(--secondary) 45%, var(--edge));
+  }
+  summary {
+    display: grid;
+    align-items: center;
+    grid-template-columns: var(--avatar) minmax(0, 1fr) max-content 22px;
+    gap: var(--space);
+    padding: 14px var(--inset);
+    list-style: none;
+    line-height: 1.25;
+    cursor: pointer;
+    border-radius: inherit;
+    color: var(--ink);
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &:focus-visible {
+      outline: 3px solid var(--amount);
+      outline-offset: 2px;
+    }
+  }
+  .contributor-avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: var(--avatar);
+    height: var(--avatar);
+    overflow: hidden;
+    font: 700 22px/1 var(--headerFont);
+    background: hsl(var(--avatar-hue) 26% 88%);
+    color: hsl(var(--avatar-hue) 42% 28%);
+    [saved-theme="dark"] & {
+      background: hsl(var(--avatar-hue) 24% 29%);
+      color: hsl(var(--avatar-hue) 65% 87%);
+    }
+    svg {
+      width: 48%;
+      height: 48%;
+      color: inherit;
+    }
+  }
+  .contributor-photo {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+  }
+  .contributor-name,
+  .contributor-total {
+    display: grid;
+    gap: 4px;
+  }
+  .contributor-name strong {
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    font: 700 19px/1.2 var(--headerFont);
+  }
+  .contributor-meta,
+  .contributor-total span {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .contributor-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    row-gap: 2px;
+    svg {
+      color: var(--brand);
+      width: 14px;
+      height: 14px;
+    }
+  }
+  .contributor-total {
+    text-align: right;
+    white-space: nowrap;
+    data {
+      color: var(--amount);
+      font: 700 24px/1.1 var(--bodyFont);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+  .contributor-arrow {
+    color: var(--muted);
+    width: 100%;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 160ms ease;
+    }
+  }
+  details[open] .contributor-arrow {
+    transform: rotate(180deg);
+    color: var(--amount);
+  }
+  details > .table-container:has(> table.points-table) {
+    border-top: 1px solid var(--edge);
+    margin: 0 var(--inset);
+    padding-block: 4px;
+  }
+  .table-container > table.points-table {
+    --thumb: 112px;
+    --pad: 9px;
+    --gap: 14px;
+    --radius: 10px;
+    border-spacing: 0 7px;
+    thead th {
+      padding: 0;
+      font-size: 0;
+      line-height: 0;
+      height: 0;
+    }
+    thead th span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    thead tr {
+      border: 0;
+    }
+    .points-title {
+      font-size: 15px;
+    }
+    data.points-normal {
+      font-size: 19px;
+    }
+  }
+}
+
+@container (max-width: 540px) {
+  .contributors details {
+    --inset: 10px;
+    --avatar: 42px;
+    --space: 9px;
+    border-radius: 12px;
+    summary {
+      grid-template-columns: var(--avatar) minmax(0, 1fr) max-content 17px;
+      padding-block: 12px;
+    }
+    .contributor-name strong {
+      font-size: 16px;
+    }
+    .contributor-avatar {
+      font-size: 19px;
+    }
+    .contributor-meta,
+    .contributor-total span {
+      font-size: 12px;
+    }
+    .contributor-meta {
+      gap: 3px;
+    }
+    .contributor-total data {
+      font-size: 19px;
+    }
+    &.contributor-large .contributor-total data {
+      font-size: 14px;
+    }
+    .table-container > table.points-table {
+      --thumb: clamp(64px, 22cqi, 90px);
+      --pad: 7px;
+      --gap: 8px;
+      .points-title {
+        font-size: 14px;
+      }
+      data.points-normal {
+        font-size: 16px;
+      }
+    }
+  }
+}
+@container (max-width: 335px) {
+  .contributors details {
+    --inset: 8px;
+    --avatar: 40px;
+    --space: 6px;
+    .contributor-name strong {
+      font-size: 15px;
+    }
+    .contributor-total data {
+      font-size: 17px;
+    }
+    .contributor-meta,
+    .contributor-total span {
+      font-size: 11px;
+    }
+    .contributor-meta svg {
+      width: 12px;
+      height: 12px;
+    }
+    &.contributor-large summary {
+      grid-template-columns: var(--avatar) minmax(0, 1fr) 17px;
+    }
+    &.contributor-large .contributor-total {
+      grid-area: 2/1/3/4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .table-container > table.points-table {
+      --gap: 6px;
+      .points-title {
+        font-size: 13px;
+      }
+    }
+  }
+}

@@ -48,6 +48,9 @@ jobs:
         run: npm run site:build
         env:
           STEAMGRIDDB_KEY: ${{ secrets.STEAMGRIDDB_KEY }}
+          POINTS_TWITCH_ACCOUNTS: ${{ secrets.POINTS_TWITCH_ACCOUNTS }}
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
