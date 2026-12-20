@@ -25,7 +25,8 @@ function markLegacyLiftedTabs(source) {
   for (const line of lines) {
     if (/^\s*:::tab\{type=lifted\}\s*$/.test(line)) {
       legacyTabDepth += 1
-      result.push('<div class="mixa-tabs-start" data-tabs-style="lifted"></div>')
+      // End the raw HTML block before Markdown parses the first tab heading.
+      result.push('<div class="mixa-tabs-start" data-tabs-style="lifted"></div>', "")
       continue
     }
 
