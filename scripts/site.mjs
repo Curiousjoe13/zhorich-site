@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process"
 import { createServer } from "node:http"
 import serve from "serve-handler"
 import { prepareContent } from "./prepare-content.mjs"
+import { enhanceQueue } from "./queue-art.mjs"
 import { note, slug, readPoints } from "./enhance-points-banners.mjs"
 import { enhancePointPages, userNote, userSlug } from "./user-points.mjs"
 
@@ -80,6 +81,7 @@ async function build() {
     const fonts = "public/static/fonts/quartz-fonts.css"
     const css = await readFile(fonts, "utf8")
     await writeFile(fonts, css.replace(/https:\/\/[^)]+\/static\/fonts\//g, "./"))
+    await enhanceQueue({ offline })
     run("scripts/enhance-tabs.mjs")
     if (key) process.env.STEAMGRIDDB_KEY = key
     let check

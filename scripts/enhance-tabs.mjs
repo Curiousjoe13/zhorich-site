@@ -1,6 +1,7 @@
 import { readdir, readFile, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
+import { setupQueue } from "./queue-ui.mjs"
 
 const publicRoot = fileURLToPath(new URL("../public/", import.meta.url))
 
@@ -14,6 +15,7 @@ async function* htmlFiles(directory) {
 
 const script = String.raw`<script>
 (() => {
+  ${setupQueue.toString()}
   function setupFolderListings() {
     const collator = new Intl.Collator('ru', { numeric: true, sensitivity: 'base' })
     document.querySelectorAll('.page-listing ul.section-ul:not([data-sorted])').forEach((list) => {
@@ -181,6 +183,7 @@ const script = String.raw`<script>
           if (archiveRows.length) {
             orderedSections.push({
               title: 'Пройдено',
+              archive: true,
               nodes: [tableWithRows(currentTable, archiveRows)],
             })
           }
@@ -220,6 +223,7 @@ const script = String.raw`<script>
         const panel = document.createElement('section')
         panel.id = id
         panel.className = 'mixa-tab-panel'
+        if (item.archive) panel.dataset.queue = 'archive'
         panel.setAttribute('role', 'tabpanel')
         panel.hidden = index !== 0
         item.nodes.forEach((node) => panel.appendChild(node))
@@ -273,7 +277,10 @@ const script = String.raw`<script>
   function setupTables() {
     document.querySelectorAll('.table-container table:not([data-layout-ready])').forEach((table) => {
       const headings = Array.from(table.querySelectorAll('thead th')).map((cell) => cell.textContent.trim().toLocaleLowerCase('ru'))
-      if (headings.includes('№') && headings.includes('игра')) table.classList.add('game-queue-table')
+      if (headings.includes('№') && headings.includes('игра')) {
+        table.classList.add('game-queue-table')
+        setupQueue(table)
+      }
       if (headings.includes('босс')) table.classList.add('boss-stats-table')
       table.dataset.layoutReady = 'true'
     })
