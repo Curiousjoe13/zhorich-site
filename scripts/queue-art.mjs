@@ -34,6 +34,53 @@ export function gameKey(title) {
   return normalize(title.replace(/\s+\((?:кооп с |с |мод |игра за баллы\)).*$/iu, ""))
 }
 
+// The queue and statistics sometimes use different punctuation for the same game.
+const statsKey = (title) => gameKey(title).replace(/[^\p{L}\p{N}]/gu, "")
+
+export function prioritizeStats(source, queue) {
+  const heading = [...tags(parse(queue), "h1")].find((h) => /souls[-\s]?like/iu.test(text(h)))
+  if (!heading) return source
+  const siblings = heading.parentNode.childNodes
+  const playing = new Set()
+  for (const node of siblings.slice(siblings.indexOf(heading) + 1)) {
+    if (node.tagName === "h1") break
+    for (const row of tags(node, "tr")) {
+      const [, game, status] = tags(row, "td")
+      if (
+        game &&
+        status &&
+        text(status)
+          .trim()
+          .replace(/\uFE0F/g, "") === "🕹"
+      ) {
+        playing.add(statsKey(text(game)))
+      }
+    }
+  }
+  if (!playing.size) return source
+
+  // Move the complete section before tabs are built, including on SPA navigation.
+  // Leave the original order intact if there is no matching statistics tab.
+  const doc = parse(source, { sourceCodeLocationInfo: true })
+  const marker = (name) =>
+    [...tags(doc, "div")].find((n) => n.attrs.some((a) => a.name === "class" && a.value === name))
+  const start = marker("mixa-tabs-start")
+  const end = marker("mixa-tabs-end")
+  if (!start || !end || start.parentNode !== end.parentNode) return source
+  const nodes = start.parentNode.childNodes
+  const tabs = nodes
+    .slice(nodes.indexOf(start) + 1, nodes.indexOf(end))
+    .filter((n) => n.tagName === "h1")
+  const index = tabs.findLastIndex((tab) => playing.has(statsKey(text(tab))))
+  if (index <= 0) return source
+  const first = tabs[0].sourceCodeLocation.startOffset
+  const from = tabs[index].sourceCodeLocation.startOffset
+  const to = (tabs[index + 1] ?? end).sourceCodeLocation.startOffset
+  return (
+    source.slice(0, first) + source.slice(from, to) + source.slice(first, from) + source.slice(to)
+  )
+}
+
 async function cover(id, cache, dest, offline) {
   if (!/^(?:[1-9]\d*|[a-z][a-z0-9-]*)$/.test(String(id))) throw Error("Invalid queue artwork ID")
   const file = String(id) + ".webp"

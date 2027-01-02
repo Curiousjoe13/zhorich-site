@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join, dirname } from "node:path"
 import { parse } from "parse5"
-import { enhanceQueue, queueSlug, queueNames, gameKey } from "./queue-art.mjs"
+import { enhanceQueue, queueSlug, queueNames, gameKey, prioritizeStats } from "./queue-art.mjs"
 
 const page =
   "<article><table><thead><tr><th>№</th><th>Игра</th><th>Статус</th><th>Комментарий</th></tr></thead><tbody>" +
@@ -16,6 +16,29 @@ test("Queue artwork follows game lines and ignores comments, nicknames and extra
   assert.deepEqual(keys, ["outward", "overlord 2", "a & b / c"])
   assert.equal(gameKey("Dark Forces (remaster)"), "dark forces (remaster)")
   assert.equal(gameKey("Metal: Hellsinger (игра за баллы)"), "metal: hellsinger")
+})
+
+test("Statistics open the active Souls-Like game, not the last game or another queue", () => {
+  const start = '<article><div class="mixa-tabs-start"></div>'
+  const end = '<div class="mixa-tabs-end"></div></article><footer>Footer</footer>'
+  const first = "<h1>Lies of P</h1><p>First</p>"
+  const second = '<h1>Wuchang. Fallen Feathers</h1><img src="w.png"><h2>Bosses</h2><table></table>'
+  const last = "<h1>Dark Souls: Remastered</h1><p>Last</p>"
+  const original = start + first + second + last + end
+  const queue = (status) => `
+    <h1>⚔️ Очередь Souls-Like игр</h1><h3>Список</h3>
+    <div><table>
+      <tr><td>1</td><td>Lies of P</td><td>✅</td><td>🕹️</td></tr>
+      <tr><td>2</td><td><a>WUCHANG: Fallen Feathers</a></td><td>${status}</td></tr>
+    </table></div>
+    <h1>Кооп</h1><table><tr><td>3</td><td>Dark Souls Remastered</td><td>🕹️</td></tr></table>`
+  const current = prioritizeStats(original, queue("🕹️"))
+  assert.equal(current, start + second + first + last + end)
+  assert.equal(prioritizeStats(current, queue("🕹")), current)
+  assert.equal(prioritizeStats(original, queue("✅")), original)
+  assert.equal(prioritizeStats(original, ""), original)
+  const changed = queue("🕹").replace("WUCHANG: Fallen Feathers", "Dark Souls Remastered")
+  assert.equal(prioritizeStats(original, changed), start + last + first + second + end)
 })
 
 test("Queue build preserves source markup and keeps multi-title rows together offline", async (t) => {

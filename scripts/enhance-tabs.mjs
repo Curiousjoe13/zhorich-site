@@ -2,8 +2,10 @@ import { readdir, readFile, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { setupQueue } from "./queue-ui.mjs"
+import { prioritizeStats, queueSlug } from "./queue-art.mjs"
 
 const publicRoot = fileURLToPath(new URL("../public/", import.meta.url))
+const statsFile = join(publicRoot, "2.-мир-страданий", "статистика.html")
 
 async function* htmlFiles(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -318,8 +320,15 @@ const script = String.raw`<script>
 
 let changed = 0
 for await (const file of htmlFiles(publicRoot)) {
-  const source = await readFile(file, "utf8")
+  let source = await readFile(file, "utf8")
   if (source.includes("setupMixaTabs")) continue
+  if (file === statsFile) {
+    const queue = await readFile(join(publicRoot, queueSlug + ".html"), "utf8").catch((error) => {
+      if (error.code !== "ENOENT") throw error
+      return ""
+    })
+    source = prioritizeStats(source, queue)
+  }
   const prefix = source.match(/<body\b[^>]*\bdata-basepath="([^"]*)"/)?.[1] ?? ""
   const prepared = source
     .replace(
